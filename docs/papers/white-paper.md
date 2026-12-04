@@ -1,0 +1,129 @@
+# White paper
+
+## Abstract
+
+Solidara is a platform for issuing, proving and paying out tokenized real-world assets. An issuer turns a building, an oil royalty, a fund, a song catalog or a carbon holding into a compliant on-chain security in one guided flow. Independent verifiers then attest to the asset, Chainlink brings outside data on chain, and holders receive payouts in stablecoins.
+
+One codebase serves eight asset classes on three kinds of network: EVM chains (Arbitrum, Base, Robinhood Chain, XRPL EVM), Stellar and Canton. Every partner can run Solidara under its own brand and domain. The platform is live at [solidara.live](https://solidara.live), with mainnet contracts on Arbitrum, Base, Robinhood Chain and XRPL EVM and a full Stellar edition. The Canton edition is built and tested; Solidara's validator application is with the Canton Foundation awaiting approval.
+
+## The problem
+
+Owning a share of a real asset is slow, local and hard to check. A minority stake in a building or a royalty stream lives in paper records, settles in weeks and pays out through manual bank runs. Buyers take the issuer's word for what backs the asset.
+
+Tokenization fixes the plumbing but brings three new gaps:
+
+- **Proof.** A token says nothing about the asset behind it. Buyers need evidence they can verify on chain, refreshed as the asset changes.
+- **Compliance.** A security token must check who may hold it, in which country and up to what limit, on every transfer.
+- **Reach.** Assets, investors and stablecoins sit on different networks. An issuer should choose the network that suits the asset and its investors.
+
+## What Solidara does
+
+Solidara covers an offering's whole life, from first draft to the last payout, in five steps.
+
+1. **Issue.** A guided wizard picks the asset class, token standard, network and investor rules, then deploys the contracts from the issuer's own wallet. The public Contract Builder shows the same rules in plain English beside the code.
+2. **Prove.** Independent verifiers sign the checks each asset class requires (title, valuation, insurance and more). Chainlink workflows publish market data and registry readings on chain.
+3. **Sell.** A primary sale contract accepts stablecoins and opens only while the asset's proof is current. A failed or expired check pauses new sales automatically.
+4. **Pay.** The issuer funds a payout in one transaction; every holder claims a pro-rata share based on an on-chain snapshot.
+5. **License.** Intellectual property such as music and film gets an asset registry and soulbound licenses, with license fees reported on chain.
+
+## Asset classes and token standards
+
+Solidara supports eight asset classes, each with a token standard suited to it and live market data published on chain.
+
+| Asset class | Token standards | Data published on chain |
+| --- | --- | --- |
+| Real estate | ERC-7943, ERC-3643 | Appraisal carried forward by a house price index, PCE inflation, REIT index |
+| Energy | ERC-7943, ERC-3643 | WTI crude price, estimated monthly royalty |
+| Private equity | ERC-7943, ERC-3643 | S&P 500 benchmark, public comparables |
+| Private credit | ERC-7943, ERC-3643 | SOFR, floating rate (SOFR + spread) |
+| Funds | ERC-4626 vault | Net asset value per share from the fund administrator |
+| Music and film IP | ERC-7943, IP registry | Royalty vault balance |
+| Collectibles | ERC-721, ERC-1155 | Gold and silver prices, metal holding value |
+| Carbon | ERC-1155 | Credits held, registry attestation |
+
+ERC-7943 is the universal real-world-asset interface: one permissioned token for fungible units, unique items or multi-item editions. ERC-3643 (T-REX) adds on-chain identity and modular compliance for regulated offerings. On Stellar, offerings use the OpenZeppelin RWA stack, the Soroban form of ERC-3643; on Canton, the CIP-56 token standard.
+
+## Proof of asset
+
+Every offering carries a live, on-chain record of what backs it, and sales stop the moment that record lapses.
+
+1. **Checklist.** Each asset class has a minimum set of checks, such as title, valuation, reserves, insurance or net asset value, set in the AssetOracle contract on each network.
+2. **Outside verifiers.** Appraisers, title companies, auditors and insurers sign the checks. Solidara vets and approves verifiers; issuers request checks from them but never appoint them.
+3. **Expiry.** Each check carries a valid-until date. A failed or expired check marks the offering unverified, and its sale contract refuses new purchases until a fresh check passes.
+4. **Market data.** Chainlink Runtime Environment (CRE) workflows run every 30 minutes on a decentralized oracle network. They read Chainlink Data Feeds, public market sources and the Stellar ledger, then write signed marks and attestations to the oracle. The receiving contract accepts reports only from Solidara's own workflow owner.
+
+Buyers see the result as a Verified, Paused or Failed badge on every listing, each linked to the signed evidence.
+
+## Compliance and investor eligibility
+
+Eligibility rules live in the token itself, so every transfer is checked on chain, on every network.
+
+- **Identity.** Investors verify with Stripe Identity. The issuer then signs a credential for the investor's wallet and country, which the token's identity registry records. Every registry also consults the Chainalysis on-chain sanctions oracle, and a sanctioned wallet is never verified.
+- **Transfer rules.** Each offering sets its own allowed countries, lockup period, maximum balance per investor and maximum number of holders. Transfers that break a rule fail.
+- **Issuer controls.** Issuers can freeze a wallet, pause the token and, on ERC-3643 offerings, recover tokens through a forced transfer under their documented terms.
+- **Offering routes.** The Contract Builder prepares a Regulation D 506(c) offering for accredited investors, a Regulation S offering for investors outside the United States, or a Regulation Crowdfunding offering hosted by a licensed funding portal, with Solidara issuing the tokens after the close.
+
+## Networks
+
+An issuer picks the network that fits the asset and its investors; the offering's rules travel with it.
+
+| Network family | Networks | Settlement | Status |
+| --- | --- | --- | --- |
+| EVM | Arbitrum, Base, Robinhood Chain, XRPL EVM | USDC; USDG on Robinhood Chain | Live on mainnet |
+| Stellar | Stellar mainnet | USDC | Live on mainnet |
+| Canton | Canton Network | CIP-56 tokens | Built and tested; validator application with the Canton Foundation awaiting approval |
+
+Platform contracts on each EVM network are administered by a Safe multisig. On Stellar, Chainlink reads the ledger and records each offering's supply and cap on the EVM oracle, so one proof record covers both worlds.
+
+## White-label brands
+
+Any firm can run Solidara as its own platform: same contracts and proof system, its own name, look and customers.
+
+- **Own domain.** Each brand serves from its own domain with its own certificate.
+- **Own look.** Logo, primary color and one of four themes: light, cream, black or dark.
+- **Own menu and rules.** The brand chooses which asset classes it offers, its fees, its identity-verification account and the Safe that administers its offerings.
+- **One codebase.** Security fixes and new networks reach every brand at once.
+
+Crypto 4 A Cause runs its foundation offerings this way at invest.crypto4ac.com, with a cap on total funds raised per cause.
+
+## Business model
+
+Solidara earns from activity on the platform, collected on chain at the moment the activity happens.
+
+| Revenue line | How it is charged | Rate |
+| --- | --- | --- |
+| Payouts | Flat fee per payout, in the payout stablecoin, taken by the Distributor contract | $25 per payout |
+| IP licensing | Platform share of each license sold through the License Registry | Set per network |
+| White-label brands | Brand subscription and per-brand fees | To be set |
+| Issuance and sales | Fee on deployment or primary sales | To be set |
+
+## Security and operations
+
+Keys that control money or rules sit with issuers and multisigs, and every operational control leaves evidence.
+
+- **Custody.** Issuers deploy and own their tokens from their own wallets. Platform contracts are administered by a Safe multisig on each network, and deployer keys are renounced after setup.
+- **Access.** Operators sign in with thirdweb (Google, Apple, email code or passkey) plus two-step verification; operator rights come from roles in the platform workspace, and there are no shared admin keys.
+- **Infrastructure.** A host firewall, scoped SSH access, uptime monitoring with a public status page at [status.solidara.live](https://status.solidara.live), and a tested rebuild from scratch.
+- **Evidence.** Security logs are kept 90 days, and an automated job collects dependency and access evidence on a schedule.
+- **Oracle trust.** Chainlink-badged integration; CRE reports are signed by a decentralized oracle network and accepted only from Solidara's workflow owner.
+
+## Roadmap
+
+The platform runs on mainnet today; regulated offerings open as each go-live gate is met.
+
+| Live now | Go-live gates | Next |
+| --- | --- | --- |
+| Mainnet on Arbitrum, Base, Robinhood Chain, XRPL EVM and Stellar | Legal sign-off per offering route | Canton, on validator approval from the Canton Foundation |
+| Proof of asset and Chainlink CRE feeds | Smart-contract audit | Accreditation checks from open-banking data |
+| Payouts and IP licensing | Approved outside verifiers | More white-label brands |
+| White-label brands | ERC-3643 on mainnet | |
+
+Dates follow the gates rather than a calendar: each one opens when its legal, audit or partner step completes.
+
+## The name
+
+Solidara joins the Latin *solidus*, the Roman gold coin that held its value for about seven centuries, with *-ara*, a foundation or base. It names what the platform builds: a lasting base for real value on chain. Solidara is a product of Diamondz Shadow.
+
+## Legal notice
+
+Solidara is software for issuers and their licensed partners. Offers and sales of securities run through registered broker-dealers, funding portals and transfer agents under the applicable exemption. This paper describes technology and is neither an offer to sell nor a solicitation to buy any security. Features, networks and fees may change.
