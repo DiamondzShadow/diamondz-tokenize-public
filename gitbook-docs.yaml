@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Solidara Papers
+  structure:
+    - type: space
+      key: space-papers
+      title: Papers
+      path: papers
+      default: true
+      content:
+        directory: ./docs/papers
