@@ -1,5 +1,5 @@
 ---
-description: What Solidara does, how proof of asset and compliance work, the networks it runs on, its business model and roadmap.
+description: "What Solidara does, how proof of asset and compliance work, the networks it runs on, its business model and roadmap."
 cover: .gitbook/assets/cover-white-paper.jpg
 coverY: 0
 layout:

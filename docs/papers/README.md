@@ -1,5 +1,5 @@
 ---
-description: Lite, white and technical papers for the platform that issues, proves, sells and pays out tokenized real-world assets.
+description: "Lite, white and technical papers for the platform that issues, proves, sells and pays out tokenized real-world assets."
 cover: .gitbook/assets/cover-home.jpg
 coverY: 0
 layout:
