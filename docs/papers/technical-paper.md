@@ -1,3 +1,23 @@
+---
+description: Every contract, workflow, test suite and deployed address, so reviewers can check each claim against code and chain.
+cover: .gitbook/assets/cover-technical-paper.jpg
+coverY: 0
+layout:
+  cover:
+    visible: true
+    size: full
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+---
+
 # Technical paper
 
 ## Summary
