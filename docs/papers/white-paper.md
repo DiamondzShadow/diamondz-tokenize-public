@@ -1,3 +1,23 @@
+---
+description: What Solidara does, how proof of asset and compliance work, the networks it runs on, its business model and roadmap.
+cover: .gitbook/assets/cover-white-paper.jpg
+coverY: 0
+layout:
+  cover:
+    visible: true
+    size: full
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+---
+
 # White paper
 
 ## Abstract
@@ -20,11 +40,37 @@ Tokenization fixes the plumbing but brings three new gaps:
 
 Solidara covers an offering's whole life, from first draft to the last payout, in five steps.
 
-1. **Issue.** A guided wizard picks the asset class, token standard, network and investor rules, then deploys the contracts from the issuer's own wallet. The public Contract Builder shows the same rules in plain English beside the code.
-2. **Prove.** Independent verifiers sign the checks each asset class requires (title, valuation, insurance and more). Chainlink workflows publish market data and registry readings on chain.
-3. **Sell.** A primary sale contract accepts stablecoins and opens only while the asset's proof is current. A failed or expired check pauses new sales automatically.
-4. **Pay.** The issuer funds a payout in one transaction; every holder claims a pro-rata share based on an on-chain snapshot.
-5. **License.** Intellectual property such as music and film gets an asset registry and soulbound licenses, with license fees reported on chain.
+{% stepper %}
+{% step %}
+### Issue
+
+A guided wizard picks the asset class, token standard, network and investor rules, then deploys the contracts from the issuer's own wallet. The public Contract Builder shows the same rules in plain English beside the code.
+{% endstep %}
+
+{% step %}
+### Prove
+
+Independent verifiers sign the checks each asset class requires (title, valuation, insurance and more). Chainlink workflows publish market data and registry readings on chain.
+{% endstep %}
+
+{% step %}
+### Sell
+
+A primary sale contract accepts stablecoins and opens only while the asset's proof is current. A failed or expired check pauses new sales automatically.
+{% endstep %}
+
+{% step %}
+### Pay
+
+The issuer funds a payout in one transaction; every holder claims a pro-rata share based on an on-chain snapshot.
+{% endstep %}
+
+{% step %}
+### License
+
+Intellectual property such as music and film gets an asset registry and soulbound licenses, with license fees reported on chain.
+{% endstep %}
+{% endstepper %}
 
 ## Asset classes and token standards
 
@@ -118,12 +164,18 @@ The platform runs on mainnet today; regulated offerings open as each go-live gat
 | Payouts and IP licensing | Approved outside verifiers | More white-label brands |
 | White-label brands | ERC-3643 on mainnet | |
 
+{% hint style="success" %}
 Dates follow the gates rather than a calendar: each one opens when its legal, audit or partner step completes.
+{% endhint %}
 
 ## The name
+
+> A lasting base for real value on chain.
 
 Solidara joins the Latin *solidus*, the Roman gold coin that held its value for about seven centuries, with *-ara*, a foundation or base. It names what the platform builds: a lasting base for real value on chain. Solidara is a product of Diamondz Shadow.
 
 ## Legal notice
 
+{% hint style="info" %}
 Solidara is software for issuers and their licensed partners. Offers and sales of securities run through registered broker-dealers, funding portals and transfer agents under the applicable exemption. This paper describes technology and is neither an offer to sell nor a solicitation to buy any security. Features, networks and fees may change.
+{% endhint %}

@@ -1,3 +1,23 @@
+---
+description: Solidara on one page: what it does, where it runs and who it serves.
+cover: .gitbook/assets/cover-lite-paper.jpg
+coverY: 0
+layout:
+  cover:
+    visible: true
+    size: full
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+---
+
 # Lite paper
 
 Solidara turns real assets into compliant on-chain securities, proves what backs them, sells them for stablecoins and pays holders, all under the issuer's own brand. It is live on four EVM mainnets and Stellar mainnet, with a Canton edition built and awaiting validator approval.
@@ -8,11 +28,37 @@ Shares of buildings, royalties, funds and carbon credits are slow to buy, hard t
 
 ## What Solidara does
 
-1. **Issue** a token for any of eight asset classes in a guided wizard, from the issuer's own wallet.
-2. **Prove** the asset: independent verifiers sign title, valuation, insurance and other checks; Chainlink keeps market data current on chain.
-3. **Sell** for stablecoins through a sale that pauses itself if a check fails or expires.
-4. **Pay** holders their share of income in one funded payout.
-5. **License** music and film rights with on-chain licenses and revenue reporting.
+{% stepper %}
+{% step %}
+### Issue
+
+Issue a token for any of eight asset classes in a guided wizard, from the issuer's own wallet.
+{% endstep %}
+
+{% step %}
+### Prove
+
+Prove the asset: independent verifiers sign title, valuation, insurance and other checks; Chainlink keeps market data current on chain.
+{% endstep %}
+
+{% step %}
+### Sell
+
+Sell for stablecoins through a sale that pauses itself if a check fails or expires.
+{% endstep %}
+
+{% step %}
+### Pay
+
+Pay holders their share of income in one funded payout.
+{% endstep %}
+
+{% step %}
+### License
+
+License music and film rights with on-chain licenses and revenue reporting.
+{% endstep %}
+{% endstepper %}
 
 ## Where it runs
 
@@ -34,6 +80,10 @@ Shares of buildings, royalties, funds and carbon credits are slow to buy, hard t
 
 ## The name
 
+> A lasting base for real value on chain.
+
 Solidara joins the Latin *solidus*, the Roman gold coin that kept its value for about seven centuries, with *-ara*, a foundation: a lasting base for real value on chain. A product of Diamondz Shadow.
 
-*Solidara is software for issuers and their licensed partners. This paper is not an offer to sell or a solicitation to buy any security.*
+{% hint style="info" %}
+Solidara is software for issuers and their licensed partners. This paper is not an offer to sell or a solicitation to buy any security.
+{% endhint %}
