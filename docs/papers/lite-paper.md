@@ -1,5 +1,5 @@
 ---
-description: Solidara on one page: what it does, where it runs and who it serves.
+description: "Solidara on one page: what it does, where it runs and who it serves."
 cover: .gitbook/assets/cover-lite-paper.jpg
 coverY: 0
 layout:

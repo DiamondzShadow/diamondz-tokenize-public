@@ -1,5 +1,5 @@
 ---
-description: Every contract, workflow, test suite and deployed address, so reviewers can check each claim against code and chain.
+description: "Every contract, workflow, test suite and deployed address, so reviewers can check each claim against code and chain."
 cover: .gitbook/assets/cover-technical-paper.jpg
 coverY: 0
 layout:
