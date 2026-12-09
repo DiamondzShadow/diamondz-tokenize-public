@@ -134,14 +134,23 @@ Crypto 4 A Cause runs its foundation offerings this way at invest.crypto4ac.com,
 
 ## Business model
 
-Solidara earns from activity on the platform, collected on chain at the moment the activity happens.
+Solidara earns a subscription from each issuer plus flat fees when an offering goes live and when it pays holders. It never takes a percentage of the money an offering raises.
+
+| Plan | Setup (one time) | Monthly | Per mainnet offering | Live offerings |
+| --- | --- | --- | --- | --- |
+| Free | $0 | $0 | Test networks only | 0 |
+| Launch | $1,500 | $299 | $1,000 | 2 |
+| Growth | $5,000 | $999 | $750 | 10 |
+| White-label | $15,000 | $2,999 | $500 | Unlimited |
 
 | Revenue line | How it is charged | Rate |
 | --- | --- | --- |
-| Payouts | Flat fee per payout, in the payout stablecoin, taken by the Distributor contract | $25 per payout |
-| IP licensing | Platform share of each license sold through the License Registry | Set per network |
-| White-label brands | Brand subscription and per-brand fees | To be set |
-| Issuance and sales | Fee on deployment or primary sales | To be set |
+| Plans | Setup and monthly fees, invoiced directly (card billing to follow); yearly billing is 15% off the monthly price | Per the plan table |
+| Offerings | Flat fee in stablecoin, paid on chain to the platform Safe when an offering deploys to a mainnet | $1,000, $750 or $500 by plan |
+| Payouts | Flat fee per payout, in the payout stablecoin, taken on top of the payout by the Distributor contract | $25 per payout |
+| IP licensing | Platform share of each license sold through the License Registry, set on chain | 0% today (the contract caps it at 10%) |
+
+Network gas is paid by the issuer's own wallet. Prices are in US dollars, excluding taxes.
 
 ## Security and operations
 
