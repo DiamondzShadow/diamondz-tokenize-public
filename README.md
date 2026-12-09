@@ -1,4 +1,4 @@
-# Diamondz Tokenize
+# Solidara
 
 **Turn a real asset into an investable token, and prove it's real every day it's for sale.**
 
@@ -6,9 +6,11 @@ A building, an oil royalty, a film, a private-credit note: an issuer structures 
 deploys the token and sale from their own wallet, gets independent professionals to sign off on the asset, and pays
 holders in USDC. Run it as your own platform under your own brand.
 
-**Try it:** https://tokenize.diamondz.one: live on test networks (Base Sepolia, Arbitrum Sepolia, Robinhood Chain,
-Arc, Avalanche Fuji, XRPL EVM, Stellar). The film series *ICE PRINCE* on the home page is a working demo listing
-with its checks signed on chain.
+**Live:** https://solidara.live. Platform contracts are live on Arbitrum One, Base, Robinhood Chain and XRPL EVM
+mainnets, plus Stellar mainnet; regulated offerings open as each one gets its legal sign-off (see
+[Deployed contracts](#deployed-contracts)). Every flow also runs on test networks (Base Sepolia, Arbitrum Sepolia,
+Robinhood Chain testnet, Arc, Avalanche Fuji, XRPL EVM testnet, Stellar testnet). The film series *ICE PRINCE* on the
+home page is a working demo listing with its checks signed on chain.
 
 ---
 
@@ -130,10 +132,29 @@ non-fungible `0xbf1ef5fe`.
    `evidenceHash = sha256({"letter": sha256(letter.pdf), "audit": sha256(audit.pdf)})`.
 5. The listing shows who signed and how, with both PDFs; `/api/esign/<id>/evidence` lets anyone recompute the hash.
 
+## Deployed contracts
+
+Every mainnet contract below is administered by the platform's Safe multisig on that chain; the deployer key gave up
+its rights after setup. Issuers deploy their own tokens and sales from their own wallets, so those addresses are per
+offering.
+
+| Contract | Arbitrum One | Base | Robinhood Chain | XRPL EVM |
+|---|---|---|---|---|
+| `AssetOracle` | `0xDf653b2c669A49e725a5A3CE5b75ad026De154A1` | `0x322209c05FAeb273864318d40b9B9127C1a23258` | `0x3677c9Dfa227Ea0338A744f6eb8b0ed155334bf2` | `0xe3F850FEa1cA73442EA618AaD0dc2cfc5d35fe21` |
+| `Distributor` | `0x2CE49A57d5d69107A5DA5f350F81Cee4369daa0C` | `0x6A09a1c8d7856977041CC6e220802cF78AF66183` | `0x5190466F8E866E2118FDc5713abF29b2628a967d` | `0x6F5ae6a21197eBbC58D02C1208ceAEE2Ee6124Fd` |
+| `AssetRegistry` (IP) | `0x7e6D5983bF4daFF658bEf2d5fAB2A082976641c4` | `0x00fAdc0C46D0877096F956745FE75A0D491767a7` | | |
+| `LicenseRegistry` (IP) | `0x47c8c67C24bEeCF705aec4273B59f313310E7a74` | `0xfB39C3CdDD48b8Ef537115CDC19e266240fc7636` | | |
+
+ERC-3643 core (T-REX 4.1.6), same address on all four chains: TREXFactory `0x116eED74469ABf1E4d441f4A2AAbF01ca7DE1899`,
+ImplementationAuthority `0xA06b42451600F2CA10D21665f2A931df058b6d4d`, IAFactory
+`0xb79CeA785C59080090b4d9C09E6c8ccab6B6037D`, IdFactory `0x4d0347e8F8ec803cf7A48c69200C230F7F82594c`. The
+`OfferingRulesModule` is `0x3cF15D0Ae4CD0190428c918bde975Da79525E1fC` on Arbitrum One, Base and Robinhood Chain, and
+`0x6410ef5B7A142fedd9b094B3Cd58B09589D5e9b3` on XRPL EVM.
+
 ## Tests
 
 ```sh
-cd contracts && forge test                    # 169 tests: tokens, sales, oracle, payouts, ERC-3643, IP registry
+cd contracts && forge test                    # 179 tests, incl. fuzz tests for sales, oracle and payouts
 cd web && bun scripts/e2e-<name>.ts           # 31 end-to-end suites, e.g. proof, payouts, vault, 3643, esign,
                                               # counsel-adobe, legal, accredit, bank, rules, ip, stellar
 cd api && bun scripts/store-contract.ts       # the same scenario on SQLite and MongoDB must give identical results
@@ -148,5 +169,5 @@ Names are trademarks of their owners; each entry describes how this code integra
 
 ## Legal
 
-Diamondz Tokenize is software. Issuers make their own offerings under their own exemptions, with their own counsel;
-mainnet use follows that sign-off. Diamondz is not a broker-dealer, exchange, transfer agent or investment adviser.
+Solidara is software. Issuers make their own offerings under their own exemptions, with their own counsel;
+mainnet use follows that sign-off. Solidara Tokenization, Inc. is not a broker-dealer, exchange, transfer agent or investment adviser.
