@@ -1,4 +1,4 @@
-# Diamondz Tokenize
+# Solidara
 
 **Turn a real asset into an investable token, and prove it's real every day it's for sale.**
 
@@ -6,7 +6,7 @@ A building, an oil royalty, a film, a private-credit note: an issuer structures 
 deploys the token and sale from their own wallet, gets independent professionals to sign off on the asset, and pays
 holders in USDC. Run it as your own platform under your own brand.
 
-**Try it:** https://tokenize.diamondz.one: live on test networks (Base Sepolia, Arbitrum Sepolia, Robinhood Chain,
+**Try it:** https://solidara.live: live on test networks (Base Sepolia, Arbitrum Sepolia, Robinhood Chain,
 Arc, Avalanche Fuji, XRPL EVM, Stellar). The film series *ICE PRINCE* on the home page is a working demo listing
 with its checks signed on chain.
 
@@ -148,5 +148,6 @@ Names are trademarks of their owners; each entry describes how this code integra
 
 ## Legal
 
-Diamondz Tokenize is software. Issuers make their own offerings under their own exemptions, with their own counsel;
-mainnet use follows that sign-off. Diamondz is not a broker-dealer, exchange, transfer agent or investment adviser.
+Solidara is software by Solidara Tokenization, Inc. Issuers make their own offerings under their own exemptions, with
+their own counsel; mainnet use follows that sign-off. Solidara Tokenization, Inc. is not a broker-dealer, exchange,
+transfer agent or investment adviser.
