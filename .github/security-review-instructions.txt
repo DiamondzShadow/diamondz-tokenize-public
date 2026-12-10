@@ -1,0 +1,9 @@
+Solidara's Solidity contracts (contracts/src) hold sale proceeds, payout funds and permissioned securities
+(see contracts/README.md "Trust model" and .oss-scanner/threat_model.md). Check in particular:
+- A sale that mints while AssetOracle.isVerified is false, or to a buyer that is not a verified investor.
+- Permissioned tokens reaching an unverified holder through transfer, transferFrom, mint, vault shares or forced transfers.
+- Distributor: a leaf claimed twice, funds sent anywhere but the leaf's account, sweep paying more than the unclaimed amount.
+- AssetOracle: an issuer approving its own asset, a check signed past its kind's maximum validity, a current Fail cleared by a
+  different verifier, EIP-712 replay (nonces, deadline, chain id).
+- Sale math: quote rounding against the issuer, fee above MAX_FEE_BPS, the sale holding funds.
+- Reentrancy across sale, payout and license payment paths.
