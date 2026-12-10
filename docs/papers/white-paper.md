@@ -134,14 +134,28 @@ Crypto 4 A Cause runs its foundation offerings this way at invest.crypto4ac.com,
 
 ## Business model
 
-Solidara earns from activity on the platform, collected on chain at the moment the activity happens.
+Solidara charges a setup fee and a subscription for the platform, a setup fee for each offering taken live, and usage fees that cover the services each issuer uses. It never takes a percentage of the money an offering raises.
 
-| Revenue line | How it is charged | Rate |
-| --- | --- | --- |
-| Payouts | Flat fee per payout, in the payout stablecoin, taken by the Distributor contract | $25 per payout |
-| IP licensing | Platform share of each license sold through the License Registry | Set per network |
-| White-label brands | Brand subscription and per-brand fees | To be set |
-| Issuance and sales | Fee on deployment or primary sales | To be set |
+| | Launch | Growth | White-label |
+| --- | --- | --- | --- |
+| Setup (one time) | $999 | $4,999 | $35,000 |
+| Monthly (15% off yearly) | $299 | $999 | $2,999 |
+| Per offering taken live, paid on chain in stablecoin | $500 | $375 | $250 |
+| Live offerings | 2 | 10 | Unlimited |
+| Investor identity checks included each month | 25, then $4 each | 150, then $4 each | 500, then $3 each |
+| Card and bank payments with escrow | $1,500 setup + $299 a month | $1,500 setup + $299 a month | Included |
+
+A Free plan runs every feature on test networks at no cost.
+
+| Usage, on every paid plan | Rate |
+| --- | --- |
+| Escrow setup, per offering taking card or bank payments | $1,000 |
+| Bank proof of income, per connected account | $250 setup + $10 a month |
+| Investor bank account linked for payments | $3 each |
+| Payout to holders, taken on chain by the Distributor contract; claims are free for holders | $25 flat per payout |
+| Card and bank transaction fees | At the payment partner's rate |
+
+Network gas is paid by the issuer's own wallet. Prices are in US dollars, excluding taxes.
 
 ## Security and operations
 
