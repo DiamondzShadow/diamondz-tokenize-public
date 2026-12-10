@@ -134,21 +134,26 @@ Crypto 4 A Cause runs its foundation offerings this way at invest.crypto4ac.com,
 
 ## Business model
 
-Solidara earns a subscription from each issuer plus flat fees when an offering goes live and when it pays holders. It never takes a percentage of the money an offering raises.
+Solidara charges a setup fee and a subscription for the platform, a setup fee for each offering taken live, and usage fees that cover the services each issuer uses. It never takes a percentage of the money an offering raises.
 
-| Plan | Setup (one time) | Monthly | Per mainnet offering | Live offerings |
-| --- | --- | --- | --- | --- |
-| Free | $0 | $0 | Test networks only | 0 |
-| Launch | $1,500 | $299 | $1,000 | 2 |
-| Growth | $5,000 | $999 | $750 | 10 |
-| White-label | $15,000 | $2,999 | $500 | Unlimited |
+| | Launch | Growth | White-label |
+| --- | --- | --- | --- |
+| Setup (one time) | $999 | $4,999 | $35,000 |
+| Monthly (15% off yearly) | $299 | $999 | $2,999 |
+| Per offering taken live, paid on chain in stablecoin | $1,000 | $750 | $500 |
+| Live offerings | 2 | 10 | Unlimited |
+| Investor identity checks included each month | 25, then $4 each | 150, then $4 each | 500, then $3 each |
+| Card and bank payments with escrow | $1,500 setup + $299 a month | $1,500 setup + $299 a month | Included |
 
-| Revenue line | How it is charged | Rate |
-| --- | --- | --- |
-| Plans | Setup and monthly fees, invoiced directly (card billing to follow); yearly billing is 15% off the monthly price | Per the plan table |
-| Offerings | Flat fee in stablecoin, paid on chain to the platform Safe when an offering deploys to a mainnet | $1,000, $750 or $500 by plan |
-| Payouts | Flat fee per payout, in the payout stablecoin, taken on top of the payout by the Distributor contract | $25 per payout |
-| IP licensing | Platform share of each license sold through the License Registry, set on chain | 0% today (the contract caps it at 10%) |
+A Free plan runs every feature on test networks at no cost.
+
+| Usage, on every paid plan | Rate |
+| --- | --- |
+| Escrow setup, per offering taking card or bank payments | $1,000 |
+| Bank proof of income, per connected account | $250 setup + $10 a month |
+| Investor bank account linked for payments | $3 each |
+| Payout to holders, taken on chain by the Distributor contract; claims are free for holders | $25 flat per payout |
+| Card and bank transaction fees | At the payment partner's rate |
 
 Network gas is paid by the issuer's own wallet. Prices are in US dollars, excluding taxes.
 
