@@ -140,7 +140,7 @@ Solidara charges a setup fee and a subscription for the platform, a setup fee fo
 | --- | --- | --- | --- |
 | Setup (one time) | $999 | $4,999 | $35,000 |
 | Monthly (15% off yearly) | $299 | $999 | $2,999 |
-| Per offering taken live, paid on chain in stablecoin | $1,000 | $750 | $500 |
+| Per offering taken live, paid on chain in stablecoin | $500 | $375 | $250 |
 | Live offerings | 2 | 10 | Unlimited |
 | Investor identity checks included each month | 25, then $4 each | 150, then $4 each | 500, then $3 each |
 | Card and bank payments with escrow | $1,500 setup + $299 a month | $1,500 setup + $299 a month | Included |
