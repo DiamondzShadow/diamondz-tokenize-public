@@ -24,7 +24,7 @@ layout:
 
 Solidara is a platform for issuing, proving and paying out tokenized real-world assets. An issuer turns a building, an oil royalty, a fund, a song catalog or a carbon holding into a compliant on-chain security in one guided flow. Independent verifiers then attest to the asset, Chainlink brings outside data on chain, and holders receive payouts in stablecoins.
 
-One codebase serves eight asset classes on three kinds of network: EVM chains (Arbitrum, Base, Robinhood Chain, XRPL EVM), Stellar and Canton. Every partner can run Solidara under its own brand and domain. The platform is live at [solidara.live](https://solidara.live), with mainnet contracts on Arbitrum, Base, Robinhood Chain and XRPL EVM and a full Stellar edition. The Canton edition is built and tested; Solidara's validator application is with the Canton Foundation awaiting approval.
+One codebase serves eleven asset classes on three kinds of network: EVM chains (Arbitrum, Base, Robinhood Chain and XRPL EVM, plus token offerings on Ethereum, Optimism, Polygon, Avalanche and HyperEVM), Stellar and Canton. Every partner can run Solidara under its own brand and domain. The platform is live at [solidara.live](https://solidara.live), with mainnet contracts on Arbitrum, Base, Robinhood Chain and XRPL EVM and a full Stellar edition. The Canton edition is built and tested; Solidara's validator application is with the Canton Foundation awaiting approval.
 
 ## The problem
 
@@ -74,18 +74,23 @@ Intellectual property such as music and film gets an asset registry and soulboun
 
 ## Asset classes and token standards
 
-Solidara supports eight asset classes, each with a token standard suited to it and live market data published on chain.
+Solidara supports eleven asset classes, each with the token standards suited to it (the first listed is the one the wizard recommends) and, where a market source exists, live data published on chain.
 
 | Asset class | Token standards | Data published on chain |
 | --- | --- | --- |
-| Real estate | ERC-7943, ERC-3643 | Appraisal carried forward by a house price index, PCE inflation, REIT index |
-| Energy | ERC-7943, ERC-3643 | WTI crude price, estimated monthly royalty |
-| Private equity | ERC-7943, ERC-3643 | S&P 500 benchmark, public comparables |
-| Private credit | ERC-7943, ERC-3643 | SOFR, floating rate (SOFR + spread) |
-| Funds | ERC-4626 vault | Net asset value per share from the fund administrator |
-| Music and film IP | ERC-7943, IP registry | Royalty vault balance |
-| Collectibles | ERC-721, ERC-1155 | Gold and silver prices, metal holding value |
-| Carbon | ERC-1155 | Credits held, registry attestation |
+| Real estate | ERC-7943, ERC-3643, ERC-4626, ERC-721, ERC-1155 | Appraisal carried forward by a house price index, PCE inflation, REIT index |
+| Energy and commodities | ERC-7943, ERC-3643, ERC-4626 | WTI crude price, estimated monthly royalty |
+| Private equity and SPVs | ERC-7943, ERC-3643 | S&P 500 benchmark, public comparables |
+| Private credit | ERC-7943, ERC-3643, ERC-4626 | SOFR, floating rate (SOFR + spread) |
+| Funds and yield vaults | ERC-4626 vault | Net asset value per share from the fund administrator |
+| Music and IP royalties | ERC-7943, ERC-3643, with the IP registry | Royalty vault balance |
+| Film and TV | ERC-7943, ERC-3643, with the IP registry | License fees reported in the license registry |
+| Sports: teams and athletes | ERC-7943, ERC-3643 | Payouts recorded by the Distributor |
+| Collectibles and art | ERC-1155, ERC-721 | Gold and silver prices, metal holding value |
+| Carbon and impact | ERC-1155 | Credits held, registry attestation |
+| Cause royalty shares | ERC-7943, ERC-3643 | Payouts recorded by the Distributor |
+
+A cause royalty share pays verified backers a share of a charitable cause's income until they have received a set multiple of what they put in; after that, every dollar goes to the cause.
 
 ERC-7943 is the universal real-world-asset interface: one permissioned token for fungible units, unique items or multi-item editions. ERC-3643 (T-REX) adds on-chain identity and modular compliance for regulated offerings. On Stellar, offerings use the OpenZeppelin RWA stack, the Soroban form of ERC-3643; on Canton, the CIP-56 token standard.
 
@@ -104,7 +109,8 @@ Buyers see the result as a Verified, Paused or Failed badge on every listing, ea
 
 Eligibility rules live in the token itself, so every transfer is checked on chain, on every network.
 
-- **Identity.** Investors verify with Stripe Identity. The issuer then signs a credential for the investor's wallet and country, which the token's identity registry records. Every registry also consults the Chainalysis on-chain sanctions oracle, and a sanctioned wallet is never verified.
+- **Identity.** Investors verify their ID with a liveness check through Sumsub. The issuer then signs a credential for the investor's wallet and country, which the token's identity registry records.
+- **Sanctions.** Before any credential is filed, the platform screens the wallet against OFAC's list of sanctioned addresses on every network, and refuses if the list can't be read. Where Chainalysis' on-chain sanctions oracle exists (Arbitrum, Base, Ethereum, Optimism, Polygon and Avalanche), the investor registry also consults it on chain, and a sanctioned wallet is never verified.
 - **Transfer rules.** Each offering sets its own allowed countries, lockup period, maximum balance per investor and maximum number of holders. Transfers that break a rule fail.
 - **Issuer controls.** Issuers can freeze a wallet, pause the token and, on ERC-3643 offerings, recover tokens through a forced transfer under their documented terms.
 - **Offering routes.** The Contract Builder prepares a Regulation D 506(c) offering for accredited investors, a Regulation S offering for investors outside the United States, or a Regulation Crowdfunding offering hosted by a licensed funding portal, with Solidara issuing the tokens after the close.
@@ -115,7 +121,8 @@ An issuer picks the network that fits the asset and its investors; the offering'
 
 | Network family | Networks | Settlement | Status |
 | --- | --- | --- | --- |
-| EVM | Arbitrum, Base, Robinhood Chain, XRPL EVM | USDC; USDG on Robinhood Chain | Live on mainnet |
+| EVM | Arbitrum, Base, Robinhood Chain, XRPL EVM | USDC; USDG on Robinhood Chain | Live on mainnet: the full platform (ERC-3643 suite, proof-of-asset oracle, payouts) |
+| EVM | Ethereum, Optimism, Polygon, Avalanche, HyperEVM | USDC | Live on mainnet for token offerings (ERC-7943, ERC-721, ERC-1155, ERC-4626) |
 | Stellar | Stellar mainnet | USDC | Live on mainnet |
 | Canton | Canton Network | CIP-56 tokens | Built and tested; validator application with the Canton Foundation awaiting approval |
 
@@ -126,7 +133,7 @@ Platform contracts on each EVM network are administered by a Safe multisig. On S
 Any firm can run Solidara as its own platform: same contracts and proof system, its own name, look and customers.
 
 - **Own domain.** Each brand serves from its own domain with its own certificate.
-- **Own look.** Logo, primary color and one of four themes: light, cream, black or dark.
+- **Own look.** Logo, primary color and one of five themes: light, cream, black, dark or foundation.
 - **Own menu and rules.** The brand chooses which asset classes it offers, its fees, its identity-verification account and the Safe that administers its offerings.
 - **One codebase.** Security fixes and new networks reach every brand at once.
 
@@ -164,7 +171,7 @@ Keys that control money or rules sit with issuers and multisigs, and every opera
 - **Custody.** Issuers deploy and own their tokens from their own wallets. Platform contracts are administered by a Safe multisig on each network, and deployer keys are renounced after setup.
 - **Access.** Operators sign in with thirdweb (Google, Apple, email code or passkey) plus two-step verification; operator rights come from roles in the platform workspace, and there are no shared admin keys.
 - **Infrastructure.** A host firewall, scoped SSH access, uptime monitoring with a public status page at [status.solidara.live](https://status.solidara.live), and a tested rebuild from scratch.
-- **Evidence.** Security logs are kept 90 days, and an automated job collects dependency and access evidence on a schedule.
+- **Evidence.** Security logs are kept 90 days. The console audit log and the monthly evidence exports (dependency scans and access records, collected by an automated job) are kept 7 years, with an off-site copy in a locked storage bucket.
 - **Oracle trust.** Chainlink-badged integration; CRE reports are signed by a decentralized oracle network and accepted only from Solidara's workflow owner.
 
 ## Roadmap
@@ -173,10 +180,11 @@ The platform runs on mainnet today; regulated offerings open as each go-live gat
 
 | Live now | Go-live gates | Next |
 | --- | --- | --- |
-| Mainnet on Arbitrum, Base, Robinhood Chain, XRPL EVM and Stellar | Legal sign-off per offering route | Canton, on validator approval from the Canton Foundation |
-| Proof of asset and Chainlink CRE feeds | Smart-contract audit | Accreditation checks from open-banking data |
-| Payouts and IP licensing | Approved outside verifiers | More white-label brands |
-| White-label brands | ERC-3643 on mainnet | |
+| Mainnet on Arbitrum, Base, Robinhood Chain, XRPL EVM and Stellar, with token offerings on five more EVM mainnets | Legal sign-off per offering route | Canton, on validator approval from the Canton Foundation |
+| ERC-3643 suites on four EVM mainnets | Smart-contract audit | Accreditation checks from open-banking data |
+| Proof of asset and Chainlink CRE feeds | Approved outside verifiers | More white-label brands |
+| Investor ID and liveness checks with Sumsub | | |
+| Payouts, IP licensing and white-label brands | | |
 
 {% hint style="success" %}
 Dates follow the gates rather than a calendar: each one opens when its legal, audit or partner step completes.
@@ -186,7 +194,7 @@ Dates follow the gates rather than a calendar: each one opens when its legal, au
 
 > A lasting base for real value on chain.
 
-Solidara joins the Latin *solidus*, the Roman gold coin that held its value for about seven centuries, with *-ara*, a foundation or base. It names what the platform builds: a lasting base for real value on chain. Solidara is a product of Diamondz Shadow.
+Solidara joins the Latin *solidus*, the Roman gold coin that held its value for about seven centuries, with *-ara*, a foundation or base. It names what the platform builds: a lasting base for real value on chain. Solidara is built by Solidara Tokenization, Inc., a New York corporation.
 
 ## Legal notice
 
