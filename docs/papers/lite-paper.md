@@ -20,7 +20,7 @@ layout:
 
 # Lite paper
 
-Solidara turns real assets into compliant on-chain securities, proves what backs them, sells them for stablecoins and pays holders, all under the issuer's own brand. It is live on four EVM mainnets and Stellar mainnet, issues tokens on five more EVM mainnets, and has a Canton edition built and awaiting validator approval.
+Solidara turns real assets into compliant on-chain securities, proves what backs them, sells them for stablecoins and pays holders, all under the issuer's own brand. It is live on four EVM mainnets and Stellar mainnet, issues tokens on five more EVM mainnets, and has a Canton edition built and tested, with its validator approved by the Canton Foundation.
 
 ## Why it matters
 
@@ -67,17 +67,17 @@ License music and film rights with on-chain licenses and revenue reporting.
 | Arbitrum, Base, Robinhood Chain, XRPL EVM | Live on mainnet, full platform |
 | Ethereum, Optimism, Polygon, Avalanche, HyperEVM | Live on mainnet for token offerings |
 | Stellar | Live on mainnet |
-| Canton | Built and tested; validator application with the Canton Foundation awaiting approval |
+| Canton | Built and tested; validator approved December 16, 2026, node setup next |
 
 ## Who it serves
 
 - **Issuers** of real estate, energy and commodities, private equity, private credit, funds, music royalties, film and TV, sports income shares, collectibles and art, carbon, and cause royalty shares.
-- **Investors** who verify once, with an ID and liveness check, and hold assets with rules enforced on every transfer.
+- **Investors** who verify once with each issuer, with an ID and liveness check, and hold assets with rules enforced on every transfer.
 - **Firms** that want their own tokenization platform: Solidara runs under any brand, domain and color.
 
 ## Built so far
 
-20 Solidity contracts with 179 tests, 13 Stellar contracts with 137 tests, a Canton token package with 9 Daml tests, 37 end-to-end test scripts, and two Chainlink CRE workflows running every 30 minutes. Full detail, with every address, is in the [technical paper](technical-paper.md).
+20 Solidity contracts with 179 tests, 13 Stellar contracts with 137 tests, a Canton token package with 9 Daml tests, 38 end-to-end test scripts, and two Chainlink CRE workflows running every 30 minutes. Full detail, with every address, is in the [technical paper](technical-paper.md).
 
 ## The name
 

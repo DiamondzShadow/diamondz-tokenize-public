@@ -22,7 +22,7 @@ layout:
 
 ## Summary
 
-Solidara is a working tokenization platform: platform contracts are deployed on four EVM mainnets and Stellar mainnet, and a complete Canton edition is built and tested. Its validator application is with the Canton Foundation awaiting approval. This paper records what exists, how it fits together and how it is tested, so reviewers can check each claim against code and chain.
+Solidara is a working tokenization platform: platform contracts are deployed on four EVM mainnets and Stellar mainnet, and a complete Canton edition is built and tested. The Canton Foundation approved its validator on December 16, 2026. This paper records what exists, how it fits together and how it is tested, so reviewers can check each claim against code and chain.
 
 | Measure | Count |
 | --- | --- |
@@ -30,12 +30,12 @@ Solidara is a working tokenization platform: platform contracts are deployed on 
 | EVM mainnets for token offerings | 5 more: Ethereum, Optimism, Polygon, Avalanche, HyperEVM (ERC-7943, ERC-721, ERC-1155 and ERC-4626 tokens and sales; no ERC-3643 suite, oracle or Distributor yet) |
 | EVM testnets with platform contracts | 6: Base Sepolia, Arbitrum Sepolia, Robinhood Chain Testnet, Arc Testnet, Avalanche Fuji, XRPL EVM Testnet |
 | Stellar | Mainnet (13 contract codes uploaded) and testnet |
-| Canton | CIP-56 token package, registry service and issuer actions; validator application pending |
+| Canton | CIP-56 token package, registry service and issuer actions; validator approved, node setup next |
 | Solidity contracts | 20 in 11 modules, plus Chainlink's CRE receiver template |
 | Solidity tests (Foundry, including fuzz tests) | 179 |
 | Soroban contract tests | 137 |
 | Daml Script tests | 9 |
-| End-to-end test scripts | 37 |
+| End-to-end test scripts | 38 |
 | Chainlink CRE workflows deployed | 2 for Solidara (asset feeds, Stellar feeds), on the Chainlink private registry |
 
 The live application runs at [solidara.live](https://solidara.live), with its status at [status.solidara.live](https://status.solidara.live). A public snapshot of the source code (contracts, API, web app and CRE workflows, without keys) is at [github.com/DiamondzShadow/diamondz-tokenize-public](https://github.com/DiamondzShadow/diamondz-tokenize-public).
@@ -45,8 +45,8 @@ The live application runs at [solidara.live](https://solidara.live), with its st
 Issuers and investors act from their own wallets; the platform prepares transactions, and Chainlink supplies independent data.
 
 1. **People.** Issuers, investors, verifiers and white-label brands use the app and sign transactions in their own wallets.
-2. **Solidara web app and API.** Issuer wizard, console, marketplace and Contract Builder at solidara.live, one codebase for every brand. The API runs deployment relayers, Sumsub identity checks, OFAC sanctions screening, Stripe Connect card payments and the Canton registry service. Scheduled jobs on Temporal refresh proof status, gate sales and collect security evidence.
-3. **Networks.** EVM mainnets (Arbitrum, Base, Robinhood Chain, XRPL EVM) hold ERC-7943 tokens, ERC-3643 suites, sale and payout contracts, the AssetOracle and CreAssetFeed, and the IP registries. Stellar mainnet holds the OpenZeppelin RWA stack with identity, compliance and a USDC sale contract. Canton holds the CIP-56 token in Daml, with rules and credentials; its validator approval is pending.
+2. **Solidara web app and API.** Issuer wizard, console, marketplace and Contract Builder at solidara.live, one codebase for every brand. The API runs deployment relayers, Didit identity checks, OFAC sanctions screening, Stripe Connect card payments and the Canton registry service. Scheduled jobs on Temporal refresh proof status, gate sales and collect security evidence.
+3. **Networks.** EVM mainnets (Arbitrum, Base, Robinhood Chain, XRPL EVM) hold ERC-7943 tokens, ERC-3643 suites, sale and payout contracts, the AssetOracle and CreAssetFeed, and the IP registries. Stellar mainnet holds the OpenZeppelin RWA stack with identity, compliance and a USDC sale contract. Canton holds the CIP-56 token in Daml, with rules and credentials; its validator is approved and node setup is next.
 4. **Chainlink CRE.** Every 30 minutes a decentralized oracle network reads Chainlink Data Feeds, market sources and the Stellar ledger, and writes signed marks and attestations to the EVM oracle.
 
 The API never holds issuer funds. Relayer keys pay gas for platform setup steps only, and every offering's admin rights sit with the issuer's wallet or a Safe multisig.
@@ -67,7 +67,7 @@ Twenty Solidity contracts cover tokens, eligibility, sales, payouts, proof and I
 | Sales | PrimarySale, PrimarySale1155, PrimarySale721, PrimarySale3643 | Fixed-price primary sales in stablecoins. Proceeds go straight to the issuer's treasury; the sale never holds funds and sells only while the AssetOracle reports the asset verified. |
 | Payouts | Distributor | One per network. Holder balances are snapshotted at a block into a Merkle tree; the offering's admin funds the payout; anyone may submit a claim, and funds always go to the holder. |
 | Proof | AssetOracle | Per-class check requirements, platform-approved verifiers, EIP-712 signed attestations with expiry; `isVerified` drives every sale. |
-| Proof | CreAssetFeed | Chainlink CRE receiver: batched MARK (market values) and ATTEST (oracle checks) items, accepted only through Chainlink's KeystoneForwarder from the expected workflow author. |
+| Proof | CreAssetFeed | Chainlink CRE receiver: batched MARK (market values) and ATTEST (oracle checks) items, accepted only through Chainlink's KeystoneForwarder, with an optional lock to one workflow author. |
 | Stellar | StellarAssetAnchor | EVM identity for one Soroban offering, so it can be registered in the AssetOracle and receive CRE marks. |
 | IP | AssetRegistry | One asset NFT per offering: metadata, chain-of-title document fingerprint, industry identifiers (EIDR, ISRC, ISWC, parcel numbers), payee and holders' share of license revenue. |
 | IP | LicenseRegistry | License types bound to counsel templates by sha256; soulbound license NFTs; negotiated offers; revenue reporting; revocation and expiry. |
@@ -87,13 +87,14 @@ A token sells only while every check its asset class requires has a current, pas
 | asset-feeds | Chainlink Data Feeds (WTI, S&P 500, gold, silver, PCE), FRED house price indexes, NY Fed SOFR, equity closes, Story royalty vaults, carbon token balances | MARK items for the eight classes with a market source (all but film and TV, sports and cause shares); REGISTRY attestation for carbon |
 | stellar-feeds | The platform's list of Stellar offerings, each anchor in one Multicall3 read, and each Soroban token in one batched Stellar RPC call through Alchemy | MARK supply, cap and paused state; REGISTRY attestation only while the supply-limit module is wired into the token and supply is within it |
 
-Both workflows fail closed: an offering whose anchor does not match, or whose reads fail, gets no item that run, never a false pass. A missing reading from an outside source skips only the value it feeds. Reports arrive through Chainlink's KeystoneForwarder, and `CreAssetFeed` accepts them only from the expected workflow author. Today both workflows write to the staging receiver on Base Sepolia (`0x3F4396417f142fD406215E8437C448Cb28bf7552`); production receivers follow the go-live gates.
+Both workflows fail closed: an offering whose anchor does not match, or whose reads fail, gets no item that run, never a false pass. A missing reading from an outside source skips only the value it feeds. Reports arrive only through Chainlink's KeystoneForwarder. Today both workflows target the staging receiver on Base Sepolia (`0x3F4396417f142fD406215E8437C448Cb28bf7552`), where asset-feeds tracks two demo listings, one energy and one real estate; stellar-feeds starts writing once a Stellar offering is listed. The author lock (`setExpectedAuthor`) is not yet set on the staging receiver; setting it is a go-live gate for every production receiver.
 
 ## Stellar edition
 
 Stellar offerings run on 13 Soroban contracts built on OpenZeppelin Stellar Contracts v0.8.0 (RWA, the Soroban form of ERC-3643); all 13 codes are uploaded to Stellar mainnet and covered by 137 contract tests.
 
 - **Deployment.** A relayer runs a resumable deployment of each offering's suite. The issuer's account is the token admin from the first step, and admin-only actions such as pause are prepared by the API and signed by the issuer in Freighter.
+- **Identity check.** An investor proves control of a Stellar account by signing a message in Freighter (SEP-53), then takes the Didit check. On mainnet the API refuses every step of verifying an account whose check with that issuer hasn't passed.
 - **Identity claims.** The claim issuer verifies issuer signatures in Ethereum `personal_sign` format, so issuers sign investor credentials with the same hardware wallet they use on EVM chains.
 - **Sales.** A sale contract sells for USDC (Stellar Asset Contract), opens only after the issuer grants it the mint role, and checks the offering's AssetOracle status through its EVM anchor.
 - **Proof.** Chainlink CRE reads each offering's supply, cap and paused state from Stellar and records them on the EVM oracle.
@@ -116,7 +117,7 @@ Stellar offerings run on 13 Soroban contracts built on OpenZeppelin Stellar Cont
 
 ## Canton edition
 
-The Canton edition is complete in code and tested against a local Canton sandbox; it goes live on Canton once the Canton Foundation approves Solidara's validator application, which is pending.
+The Canton edition is complete in code and tested against a local Canton sandbox; the Canton Foundation approved its validator on December 16, 2026, and it goes live on Canton once the node is running.
 
 **Token package (Daml, SDK 3.4.11).** The token implements the Canton token standard (CIP-56) interfaces at a pinned Splice release, so standard Canton wallets can hold and transfer it. Eligibility is enforced on every mint, transfer and settlement.
 
@@ -136,14 +137,15 @@ The Canton edition is complete in code and tested against a local Canton sandbox
 
 **Scope today.** Issuer controls on Canton are freeze and pause. Token recovery and per-investor balance caps are next on the Canton roadmap.
 
-**Validator plan.** Solidara applied to run its own validator through the Canton Foundation. The validator will run on a dedicated host sized to the Canton documentation's production profile (2 vCPU and 8 GB for validator and participant, with a separate database), with its own static egress address for allow-listing. DevNet testing starts on approval, then MainNet.
+**Validator plan.** The Canton Foundation approved the validator on December 16, 2026, with Shadow Diamondz Game + Movie Development, Inc. as the approved operator. The validator will run on a dedicated host sized to the Canton documentation's production profile (2 vCPU and 8 GB for validator and participant, with a separate database), with its own static egress address for allow-listing. DevNet comes first, then MainNet.
 
 ## Platform services
 
 One TypeScript API and one web app serve every brand; the API prepares and relays, while value-moving transactions are signed by issuers and investors.
 
 - **Workspaces and brands.** Each brand is a workspace with its own team, roles, investor registry, theme, asset menu, fees and custom domain. Custom domains sync into the web server automatically with their own certificates.
-- **Identity.** Investors verify their ID with a liveness check through Sumsub (Stripe Identity remains as a fallback provider). The issuer signs each investor's credential (wallet, country, expiry) with its own wallet; the platform files it on chain after the wallet passes sanctions screening.
+- **Identity.** Investors take an ID, selfie and watchlist check on Didit's hosted page (Stripe Identity remains as a fallback provider). Results arrive by signed webhook and are re-read from Didit before they count. On main networks the API requires a passed check before it approves a wallet for an ERC-3643 or Stellar offering, and it refuses if no identity provider is configured. For the other standards the issuer writes to its own InvestorRegistry, and the platform compares every approved wallet with the issuer's checks and shows the counts on the listing. The issuer signs each investor's credential (wallet, country, expiry) with its own wallet; the platform files it on chain after the wallet passes sanctions screening.
+- **Go-live clearance.** A main-network offering needs a company verified through Stripe, a signed letter and sign-off from the issuer's securities lawyer bound to a hash of the terms, Solidara's review, a verified officer or a manager that officer named, and a treasury multisig holding admin control.
 - **Payments.** Primary sales settle on chain in stablecoins straight to the issuer's treasury. Card payments for IP licenses run on the issuer's own Stripe Connect account as direct charges.
 - **Relayers.** Testnet and setup relayers pay gas for platform setup steps (identity contracts, Stellar suite steps). Mainnet offering admin rights pass to the issuer at handover.
 - **Scheduled jobs.** Temporal schedules refresh proof-of-asset state for sales every 10 minutes and collect security evidence on a schedule.
@@ -159,7 +161,7 @@ Every layer has its own automated tests, and mainnet deployments were rehearsed 
 | Soroban contracts | Rust, soroban-sdk | 137 tests across the 13 contracts |
 | Daml | Daml Script | 9 compliance tests |
 | Chainlink CRE | CRE simulator | Both workflows simulate against live sources before each deploy |
-| Whole platform | 37 end-to-end scripts | Token standards (ERC-1155, ERC-721, ERC-3643), proof of asset, CRE feed, payouts, IP, Stellar testnet and mainnet rules, Canton, KYC (Sumsub and Stripe Identity), white-label, workspaces, team roles, MFA, billing, content security policy, evidence collection |
+| Whole platform | 38 end-to-end scripts | Token standards (ERC-1155, ERC-721, ERC-3643), proof of asset, CRE feed, payouts, IP, Stellar testnet and mainnet rules, Canton, KYC (Didit and Stripe Identity), legal sign-off, issuing authority, white-label, workspaces, team roles and invites, the console in a real browser, MFA, billing, content security policy, evidence collection |
 
 Mainnet deployments on Arbitrum, Base and Robinhood Chain were first run on forks of each chain at live gas prices. The IP registries on Base mainnet are verified on Sourcify.
 
@@ -167,13 +169,23 @@ Mainnet deployments on Arbitrum, Base and Robinhood Chain were first run on fork
 
 Issuers hold their offerings, Safe multisigs hold the platform contracts, and the deployer key holds no admin role on any platform contract.
 
-- **Platform admin.** Platform contracts are administered by Safe multisigs. Checked on chain on 2026-12-14: the AssetOracle's admin is Safe `0x18b2b2ce7d05Bfe0883Ff874ba0C536A89D07363` on Arbitrum, Safe `0xf0e09Bc074e36086f40787F8A02F1895F429342A` on Base, Safe `0x6A9edB61177cD3fEc4D7Ff4FA096527C6f168f35` on Robinhood Chain and Safe `0xD77eDaa55D5Bd112eb30e40E3ED4c5EfF7E5BF99` on XRPL EVM, and the deployer `0xC5D133296E17BA25DF0409a6C31607bf3B78e3e3` holds the admin role on none of them. All four Safes need 2 of 3 signatures, with a hardware wallet among the owners.
+- **Platform admin.** Platform contracts are administered by Safe multisigs. Checked on chain on 2026-12-24: the AssetOracle's admin is Safe `0x18b2b2ce7d05Bfe0883Ff874ba0C536A89D07363` on Arbitrum, Safe `0xf0e09Bc074e36086f40787F8A02F1895F429342A` on Base, Safe `0x6A9edB61177cD3fEc4D7Ff4FA096527C6f168f35` on Robinhood Chain and Safe `0xD77eDaa55D5Bd112eb30e40E3ED4c5EfF7E5BF99` on XRPL EVM, and the deployer `0xC5D133296E17BA25DF0409a6C31607bf3B78e3e3` holds the admin role on none of them. All four Safes need 2 of 3 signatures, with a hardware wallet among the owners.
 - **Offering admin.** Each offering's token, sale and payout funding are controlled by the issuer's wallet or treasury multisig. ERC-3643 upgrades default to issuer-owned implementation authority.
 - **Sanctions.** Every wallet is screened against OFAC's sanctioned-address list before a credential is filed, on every network, and screening fails closed if the list can't be read. Where Chainalysis' oracle exists (Arbitrum, Base, Ethereum, Optimism, Polygon, Avalanche), investor registries also consult it on chain; ERC-3643 identity registries have no oracle hook, so the API screen covers them.
-- **Oracle trust.** Verifiers are approved by the platform admin, sign with EIP-712 and expire; CRE reports are accepted only via Chainlink's forwarder from Solidara's workflow owner.
+- **Oracle trust.** Verifiers are approved by the platform admin, sign with EIP-712 and expire; CRE reports are accepted only via Chainlink's forwarder, and each production receiver is also locked to Solidara's workflow owner before go-live.
 - **Operator access.** Operators sign in with thirdweb (Google, Apple, email code or passkey); the server verifies the account's signature, owner and admin roles require two-step verification, and operator rights come from platform-workspace membership. There are no shared admin passwords or API admin keys.
+- **Team invites.** Joining a workspace needs a 6-digit code emailed to the invited address. A code is bound to the account that asked for it, lasts 10 minutes and allows 5 tries.
 - **Infrastructure.** Host firewall with deny-by-default inbound rules, SSH limited to identity-aware proxy ranges, content security policy, uptime monitoring with a public status page, security logs retained 90 days, the console audit log and evidence exports retained 7 years off-site, a scheduled evidence job, and a rebuild-from-scratch rehearsal completed on a throwaway host.
-- **Open items before regulated launch.** Independent smart-contract audit and legal sign-off per offering route.
+- **Open items before regulated launch.** Independent smart-contract audit, legal sign-off per offering, and production CRE receivers locked to Solidara's workflow owner.
+
+## Testnet pilots
+
+Two pilots extend payouts beyond the main platform. Both run on test networks with public source code.
+
+| Pilot | What it shows | Where |
+| --- | --- | --- |
+| Solidara Payouts on Stellar | A compliance module that tracks each holder's share as tokens move; verified holders claim with a passkey | Contract `CDTTMOPXZHPR2CSQSEVMYZGPLM5B5J6SDCFL6C4QHM5JBID3U5ONLB4C`; demo at [payouts.solidara.live](https://payouts.solidara.live); [source](https://github.com/Solidara-Tokenization-Inc/solidara-stellar-payouts) |
+| Solidara Payouts on Arc | The same payout design in Solidity, paying in Circle's USDC | Contract `0x545aD19D3fE4D2c83D70367bFAbcBB9b78297670` on Arc Testnet; [source](https://github.com/Solidara-Tokenization-Inc/solidara-arc-payouts) |
 
 ## Deployed mainnet addresses
 

@@ -24,7 +24,7 @@ layout:
 
 Solidara is a platform for issuing, proving and paying out tokenized real-world assets. An issuer turns a building, an oil royalty, a fund, a song catalog or a carbon holding into a compliant on-chain security in one guided flow. Independent verifiers then attest to the asset, Chainlink brings outside data on chain, and holders receive payouts in stablecoins.
 
-One codebase serves eleven asset classes on three kinds of network: EVM chains (Arbitrum, Base, Robinhood Chain and XRPL EVM, plus token offerings on Ethereum, Optimism, Polygon, Avalanche and HyperEVM), Stellar and Canton. Every partner can run Solidara under its own brand and domain. The platform is live at [solidara.live](https://solidara.live), with mainnet contracts on Arbitrum, Base, Robinhood Chain and XRPL EVM and a full Stellar edition. The Canton edition is built and tested; Solidara's validator application is with the Canton Foundation awaiting approval.
+One codebase serves eleven asset classes on three kinds of network: EVM chains (Arbitrum, Base, Robinhood Chain and XRPL EVM, plus token offerings on Ethereum, Optimism, Polygon, Avalanche and HyperEVM), Stellar and Canton. Every partner can run Solidara under its own brand and domain. The platform is live at [solidara.live](https://solidara.live), with mainnet contracts on Arbitrum, Base, Robinhood Chain and XRPL EVM and a full Stellar edition. The Canton edition is built and tested, and the Canton Foundation approved its validator on December 16, 2026; setting up the node is next.
 
 ## The problem
 
@@ -101,7 +101,7 @@ Every offering carries a live, on-chain record of what backs it, and sales stop 
 1. **Checklist.** Each asset class has a minimum set of checks, such as title, valuation, reserves, insurance or net asset value, set in the AssetOracle contract on each network.
 2. **Outside verifiers.** Appraisers, title companies, auditors and insurers sign the checks. Solidara vets and approves verifiers; issuers request checks from them but never appoint them.
 3. **Expiry.** Each check carries a valid-until date. A failed or expired check marks the offering unverified, and its sale contract refuses new purchases until a fresh check passes.
-4. **Market data.** Chainlink Runtime Environment (CRE) workflows run every 30 minutes on a decentralized oracle network. They read Chainlink Data Feeds, public market sources and the Stellar ledger, then write signed marks and attestations to the oracle. The receiving contract accepts reports only from Solidara's own workflow owner.
+4. **Market data.** Chainlink Runtime Environment (CRE) workflows run every 30 minutes on a decentralized oracle network. They read Chainlink Data Feeds, public market sources and the Stellar ledger, then write signed marks and attestations to the oracle. The receiving contract accepts reports only through Chainlink's forwarder contract. The workflows run in staging on Base Sepolia today; each production receiver is locked to Solidara's workflow owner as part of its go-live.
 
 Buyers see the result as a Verified, Paused or Failed badge on every listing, each linked to the signed evidence.
 
@@ -109,11 +109,22 @@ Buyers see the result as a Verified, Paused or Failed badge on every listing, ea
 
 Eligibility rules live in the token itself, so every transfer is checked on chain, on every network.
 
-- **Identity.** Investors verify their ID with a liveness check through Sumsub. The issuer then signs a credential for the investor's wallet and country, which the token's identity registry records.
+- **Identity.** Investors photograph their ID and take a selfie on the secure page of Didit, Solidara's identity provider, which also checks them against sanctions lists and watchlists. Didit keeps the documents; Solidara receives the result. One check covers all of an issuer's offerings.
+- **Approval.** On main networks, an ERC-3643 or Stellar offering can approve an investor only after that check has passed. For the other token standards the issuer approves wallets directly on chain, and the listing shows how many approved wallets passed an identity check.
 - **Sanctions.** Before any credential is filed, the platform screens the wallet against OFAC's list of sanctioned addresses on every network, and refuses if the list can't be read. Where Chainalysis' on-chain sanctions oracle exists (Arbitrum, Base, Ethereum, Optimism, Polygon and Avalanche), the investor registry also consults it on chain, and a sanctioned wallet is never verified.
 - **Transfer rules.** Each offering sets its own allowed countries, lockup period, maximum balance per investor and maximum number of holders. Transfers that break a rule fail.
 - **Issuer controls.** Issuers can freeze a wallet, pause the token and, on ERC-3643 offerings, recover tokens through a forced transfer under their documented terms.
 - **Offering routes.** The Contract Builder prepares a Regulation D 506(c) offering for accredited investors, a Regulation S offering for investors outside the United States, or a Regulation Crowdfunding offering hosted by a licensed funding portal, with Solidara issuing the tokens after the close.
+
+## Going live on a main network
+
+Practice on test networks is open to every workspace. Before an offering goes live on a main network, each of these has to be in place:
+
+1. **Company.** The issuer verifies its company through Stripe: tax ID, address and owners.
+2. **Lawyer.** The issuer's securities lawyer uploads a signed letter and signs off on the exact terms, through a private link sent to the lawyer's firm email. If the terms change afterwards, the lawyer signs again.
+3. **Review.** Solidara checks the lawyer's bar license and approves the offering or sends it back with a note.
+4. **Authority.** The person issuing is a verified officer of the company, or a manager an officer has named.
+5. **Custody.** Admin control goes to the issuer's treasury multisig.
 
 ## Networks
 
@@ -124,7 +135,7 @@ An issuer picks the network that fits the asset and its investors; the offering'
 | EVM | Arbitrum, Base, Robinhood Chain, XRPL EVM | USDC; USDG on Robinhood Chain | Live on mainnet: the full platform (ERC-3643 suite, proof-of-asset oracle, payouts) |
 | EVM | Ethereum, Optimism, Polygon, Avalanche, HyperEVM | USDC | Live on mainnet for token offerings (ERC-7943, ERC-721, ERC-1155, ERC-4626) |
 | Stellar | Stellar mainnet | USDC | Live on mainnet |
-| Canton | Canton Network | CIP-56 tokens | Built and tested; validator application with the Canton Foundation awaiting approval |
+| Canton | Canton Network | CIP-56 tokens | Built and tested; validator approved December 16, 2026, node setup next |
 
 Platform contracts on each EVM network are administered by a Safe multisig. On Stellar, Chainlink reads the ledger and records each offering's supply and cap on the EVM oracle, so one proof record covers both worlds.
 
@@ -169,10 +180,11 @@ Network gas is paid by the issuer's own wallet. Prices are in US dollars, exclud
 Keys that control money or rules sit with issuers and multisigs, and every operational control leaves evidence.
 
 - **Custody.** Issuers deploy and own their tokens from their own wallets. Platform contracts are administered by a Safe multisig on each network, and deployer keys are renounced after setup.
+- **Teams.** Workspace roles are owner, admin, compliance, operations and viewer. An invited colleague joins with a one-time code sent to the invited email address, so a forwarded link alone opens nothing.
 - **Access.** Operators sign in with thirdweb (Google, Apple, email code or passkey) plus two-step verification; operator rights come from roles in the platform workspace, and there are no shared admin keys.
 - **Infrastructure.** A host firewall, scoped SSH access, uptime monitoring with a public status page at [status.solidara.live](https://status.solidara.live), and a tested rebuild from scratch.
 - **Evidence.** Security logs are kept 90 days. The console audit log and the monthly evidence exports (dependency scans and access records, collected by an automated job) are kept 7 years, with an off-site copy in a locked storage bucket.
-- **Oracle trust.** Chainlink-badged integration; CRE reports are signed by a decentralized oracle network and accepted only from Solidara's workflow owner.
+- **Oracle trust.** Chainlink-badged integration; CRE reports are signed by a decentralized oracle network and delivered through Chainlink's forwarder contract.
 
 ## Roadmap
 
@@ -180,11 +192,11 @@ The platform runs on mainnet today; regulated offerings open as each go-live gat
 
 | Live now | Go-live gates | Next |
 | --- | --- | --- |
-| Mainnet on Arbitrum, Base, Robinhood Chain, XRPL EVM and Stellar, with token offerings on five more EVM mainnets | Legal sign-off per offering route | Canton, on validator approval from the Canton Foundation |
-| ERC-3643 suites on four EVM mainnets | Smart-contract audit | Accreditation checks from open-banking data |
-| Proof of asset and Chainlink CRE feeds | Approved outside verifiers | More white-label brands |
-| Investor ID and liveness checks with Sumsub | | |
-| Payouts, IP licensing and white-label brands | | |
+| Mainnet on Arbitrum, Base, Robinhood Chain, XRPL EVM and Stellar, with token offerings on five more EVM mainnets | Legal sign-off per offering | Canton: validator node on DevNet, then MainNet |
+| ERC-3643 suites on four EVM mainnets | Smart-contract audit | Accreditation checks and escrow through North Capital (integration in progress) |
+| Proof of asset, with Chainlink CRE feeds in staging | Approved outside verifiers | Bank-verified income through Plaid (integration in progress) |
+| Investor identity checks integrated with Didit | Production Chainlink receivers, locked to Solidara's workflow owner | Payouts claimed with a passkey, running on Stellar testnet at [payouts.solidara.live](https://payouts.solidara.live) |
+| Payouts, IP licensing and white-label brands | | More white-label brands |
 
 {% hint style="success" %}
 Dates follow the gates rather than a calendar: each one opens when its legal, audit or partner step completes.

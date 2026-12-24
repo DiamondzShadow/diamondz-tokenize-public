@@ -28,4 +28,4 @@ Solidara ([solidara.live](https://solidara.live)) issues, proves, sells and pays
 
 Solidara is built by Solidara Tokenization, Inc., a New York corporation. Every figure in these papers can be checked in code or on chain at the addresses listed in the technical paper. Live status: [status.solidara.live](https://status.solidara.live).
 
-_Last updated December 14, 2026._
+_Last updated December 24, 2026._
