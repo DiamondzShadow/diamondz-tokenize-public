@@ -101,7 +101,7 @@ Every offering carries a live, on-chain record of what backs it, and sales stop 
 1. **Checklist.** Each asset class has a minimum set of checks, such as title, valuation, reserves, insurance or net asset value, set in the AssetOracle contract on each network.
 2. **Outside verifiers.** Appraisers, title companies, auditors and insurers sign the checks. Solidara vets and approves verifiers; issuers request checks from them but never appoint them.
 3. **Expiry.** Each check carries a valid-until date. A failed or expired check marks the offering unverified, and its sale contract refuses new purchases until a fresh check passes.
-4. **Market data.** Chainlink Runtime Environment (CRE) workflows run every 30 minutes on a decentralized oracle network. They read Chainlink Data Feeds, public market sources and the Stellar ledger, then write signed marks and attestations to the oracle. The receiving contract accepts reports only through Chainlink's forwarder contract. The workflows run in staging on Base Sepolia today; each production receiver is locked to Solidara's workflow owner as part of its go-live.
+4. **Market data.** Chainlink Runtime Environment (CRE) workflows run every 30 minutes on a decentralized oracle network. They read Chainlink Data Feeds, public market sources and the Stellar ledger, then write signed marks and attestations to the oracle. The receiving contract accepts reports only through Chainlink's forwarder contract and only from Solidara's own workflow owner. The workflows run in staging on Base Sepolia today; production receivers follow the go-live gates.
 
 Buyers see the result as a Verified, Paused or Failed badge on every listing, each linked to the signed evidence.
 
@@ -184,7 +184,7 @@ Keys that control money or rules sit with issuers and multisigs, and every opera
 - **Access.** Operators sign in with thirdweb (Google, Apple, email code or passkey) plus two-step verification; operator rights come from roles in the platform workspace, and there are no shared admin keys.
 - **Infrastructure.** A host firewall, scoped SSH access, uptime monitoring with a public status page at [status.solidara.live](https://status.solidara.live), and a tested rebuild from scratch.
 - **Evidence.** Security logs are kept 90 days. The console audit log and the monthly evidence exports (dependency scans and access records, collected by an automated job) are kept 7 years, with an off-site copy in a locked storage bucket.
-- **Oracle trust.** Chainlink-badged integration; CRE reports are signed by a decentralized oracle network and delivered through Chainlink's forwarder contract.
+- **Oracle trust.** Chainlink-badged integration; CRE reports are signed by a decentralized oracle network and accepted only through Chainlink's forwarder contract from Solidara's workflow owner.
 
 ## Roadmap
 
@@ -195,7 +195,7 @@ The platform runs on mainnet today; regulated offerings open as each go-live gat
 | Mainnet on Arbitrum, Base, Robinhood Chain, XRPL EVM and Stellar, with token offerings on five more EVM mainnets | Legal sign-off per offering | Canton: validator node on DevNet, then MainNet |
 | ERC-3643 suites on four EVM mainnets | Smart-contract audit | Accreditation checks and escrow through North Capital (integration in progress) |
 | Proof of asset, with Chainlink CRE feeds in staging | Approved outside verifiers | Bank-verified income through Plaid (integration in progress) |
-| Investor identity checks integrated with Didit | Production Chainlink receivers, locked to Solidara's workflow owner | Payouts claimed with a passkey, running on Stellar testnet at [payouts.solidara.live](https://payouts.solidara.live) |
+| Investor identity checks integrated with Didit | Production Chainlink receivers | Payouts claimed with a passkey, running on Stellar testnet at [payouts.solidara.live](https://payouts.solidara.live) |
 | Payouts, IP licensing and white-label brands | | More white-label brands |
 
 {% hint style="success" %}
